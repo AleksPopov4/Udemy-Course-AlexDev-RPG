@@ -4,7 +4,7 @@
 PlayerSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 28
-  productGUID: 17d3e2a045943fd43997e5d8ce69d94b
+  productGUID: e9cc8c1a536a7604580afbe855853afe
   AndroidProfiler: 0
   AndroidFilterTouchesWhenObscured: 0
   AndroidEnableSustainedPerformanceMode: 0
@@ -13,7 +13,7 @@ PlayerSettings:
   useOnDemandResources: 0
   accelerometerFrequency: 60
   companyName: DefaultCompany
-  productName: Udemy-Course-AlexDev-RPG1
+  productName: Udemy-Course-AlexDev-RPG
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
@@ -596,14 +596,14 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: Udemy-Course-AlexDev-RPG1
+  metroPackageName: Udemy-Course-AlexDev-RPG
   metroPackageVersion: 
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
   metroCertificateIssuer: 
   metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: Udemy-Course-AlexDev-RPG1
+  metroApplicationDescription: Udemy-Course-AlexDev-RPG
   wsaImages: {}
   metroTileShortName: 
   metroTileShowName: 0
@@ -672,12 +672,12 @@ PlayerSettings:
   qnxGraphicConfPath: 
   apiCompatibilityLevel: 6
   captureStartupLogs: {}
-  activeInputHandler: 0
+  activeInputHandler: 2
   windowsGamepadBackendHint: 0
-  cloudProjectId: de2fedae-be89-4c80-b6fb-775348f7b769
+  cloudProjectId: 62925cb0-8dbd-411e-82f1-9a69fe910df7
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Udemy-Course-AlexDev-RPG1
+  projectName: Udemy-Course-AlexDev-RPG
   organizationId: popovaleks444
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
