@@ -1,14 +1,14 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Entity_Health : MonoBehaviour, IDamagable
+public class Entity_Health : MonoBehaviour, IDamageable
 {
     private Slider healthBar;
     private Entity_VFX entityVFX;
     private Entity entity;
+    private Entity_Stats stats;
 
     [SerializeField] protected float currentHp;
-    [SerializeField] protected float maxHp = 100;
     [SerializeField] protected bool isDead;
 
     [Header("On Damage Knockback")]
@@ -24,46 +24,72 @@ public class Entity_Health : MonoBehaviour, IDamagable
     {
         entityVFX = GetComponent<Entity_VFX>();
         entity = GetComponent<Entity>();
+        stats = GetComponent<Entity_Stats>();
         healthBar = GetComponentInChildren<Slider>();
 
-        currentHp = maxHp;
+        currentHp = stats.GetMaxHealth();
         UpdateHealthBar();
     }
 
-    public virtual void TakeDamage(float damage, Transform damageDealer) 
+    public virtual bool TakeDamage(float damage, float elementalDamage, ElementType element,Transform damageDealer)
     {
         if (isDead)
-            return;
-        
-        Vector2 knockback = CalculateKnockback(damage, damageDealer);
-        float duration = CalculateDuration(damage);
+            return false;
 
-        entity?.ReceiveKnockback(knockback, duration);
-        entityVFX?.PlayOnDamageVfx();
-        ReduceHp(damage);
+        if (AttackEvaded())
+        {
+            Debug.Log($"{gameObject.name} evaded the attack!");
+            return false;
+        }
+
+        Entity_Stats attackerStats = damageDealer.GetComponent<Entity_Stats>();
+        float armorReduction = attackerStats != null ? attackerStats.GetArmorReduction() : 0;
+
+        float mitigation = stats.GetArmorMitigation(armorReduction);
+        float physicalDamageTaken = damage * (1 - mitigation);
+
+        float resistance = stats.GetElementalResistance(element);
+        float elementalDamageTaken = elementalDamage * (1 - resistance);
+
+        TakeKnockback(damageDealer, physicalDamageTaken);
+        ReduceHp(physicalDamageTaken + elementalDamageTaken);
+
+        return true;
     }
 
-    protected void ReduceHp(float damage)
+    private void TakeKnockback(Transform damageDealer, float finalDamage)
+    {
+        Vector2 knockback = CalculateKnockback(finalDamage, damageDealer);
+        float duration = CalculateDuration(finalDamage);
+
+        entity?.ReceiveKnockback(knockback, duration);
+    }
+
+    private bool AttackEvaded() => Random.Range(0, 100) < stats.GetEvasion();
+
+    public void ReduceHp(float damage)
     {
         currentHp -= damage;
         UpdateHealthBar();
 
         if (currentHp <= 0)
             Die();
+
+        entityVFX?.PlayOnDamageVfx();
     }
 
     private void Die()
     {
         isDead = true;
         entity.EntityDeath();
-    }   
+    }
 
     private void UpdateHealthBar()
     {
         if (healthBar == null)
             return;
 
-        healthBar.value = currentHp / maxHp;
+        healthBar.value = currentHp / stats.GetMaxHealth();
     }
 
     private Vector2 CalculateKnockback(float damage, Transform damageDealer)
@@ -79,11 +105,11 @@ public class Entity_Health : MonoBehaviour, IDamagable
 
     private float CalculateDuration(float damage)
     {
-       return IsHeavyDamage(damage) ? heavyKnockbackDuration: knockbackDuration;
+        return IsHeavyDamage(damage) ? heavyKnockbackDuration : knockbackDuration;
     }
 
     private bool IsHeavyDamage(float damage)
     {
-        return damage / maxHp >= heavyDamageThreshold;
+        return damage / stats.GetMaxHealth() >= heavyDamageThreshold;
     }
 }
