@@ -1,4 +1,4 @@
-using UnityEngine;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 
 public class EnemyState : EntityState
 {
@@ -11,6 +11,7 @@ public class EnemyState : EntityState
 
         rb = enemy.rb;
         anim = enemy.anim;
+        stats = enemy.stats;
     }
 
     public override void UpdateAnimationParameters()
