@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "RPG Setup/Stat setup", fileName = "Default Stat Setup")]
+[CreateAssetMenu(menuName = "RPG Setup/Stat Setup", fileName = "Default Stat Setup")]
 public class Stat_SetupSO : ScriptableObject
 {
     [Header("Resources")]
